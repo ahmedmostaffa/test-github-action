@@ -1,30 +1,17 @@
 import * as core from "@actions/core";
-import * as fs from "fs";
-import * as path from "path";
 
 async function generateDashboard() {
-    const summary = core.summary
+    await core.summary
         .addHeading("QA Automation Dashboard")
         .addTable([
-            [
-                { data: "Metric", header: true },
-                { data: "Value", header: true }
-            ],
+            ["Metric", "Value"],
             ["Passed", "120"],
             ["Failed", "5"],
             ["Skipped", "3"]
-        ]);
+        ])
+        .write();
 
-    const markdown = summary.stringify();
-
-    const workspace = process.cwd();
-    const filePath = path.join(workspace, "dashboard.md");
-
-    fs.writeFileSync(filePath, markdown);
-
-    console.log(`Dashboard created: ${filePath}`);
-
-   
+    console.log("Dashboard generated!");
 }
 
 generateDashboard();

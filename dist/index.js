@@ -29965,7 +29965,7 @@ const _summary = new Summary();
  * @deprecated use `core.summary`
  */
 const markdownSummary = (/* unused pure expression or super */ null && (_summary));
-const summary_summary = _summary;
+const summary = _summary;
 //# sourceMappingURL=summary.js.map
 ;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/path-utils.js
 
@@ -31516,25 +31516,17 @@ function getIDToken(aud) {
 //# sourceMappingURL=core.js.map
 ;// CONCATENATED MODULE: ./lib/index.js
 
-
-
 async function generateDashboard() {
-    const summary = summary_summary
+    await summary
         .addHeading("QA Automation Dashboard")
         .addTable([
-        [
-            { data: "Metric", header: true },
-            { data: "Value", header: true }
-        ],
+        ["Metric", "Value"],
         ["Passed", "120"],
         ["Failed", "5"],
         ["Skipped", "3"]
-    ]);
-    const markdown = summary.stringify();
-    const workspace = process.cwd();
-    const filePath = external_path_namespaceObject.join(workspace, "dashboard.md");
-    external_fs_namespaceObject.writeFileSync(filePath, markdown);
-    console.log(`Dashboard created: ${filePath}`);
+    ])
+        .write();
+    console.log("Dashboard generated!");
 }
 generateDashboard();
 
