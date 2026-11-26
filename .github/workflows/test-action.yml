@@ -1,0 +1,29 @@
+
+name: Test Custom Action
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Enter your name"
+        required: true
+        type: string
+        default: "Ahmed"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+        
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run My Custom Action
+        id: greeting
+        uses: ./
+        with:
+          name: ${{ inputs.name }}
+
+      - name: Read Action Output
+        run: echo "${{ steps.greeting.outputs.greeting }}"
